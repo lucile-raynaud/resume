@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Lucile Raynaud — CV numérique</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #1c1103; 
+    --accent: #ff8c00; 
+    --muted: #bfa37e;
+    --glass: rgba(255, 255, 255, 0.03);
+    --text-color:#e6eef8;
+    --card-bg: rgba(255,255,255,0.01);
+    --border-color: rgba(255,255,255,0.02);
+    --shadow-color: rgba(2,6,23,0.6);
+    color-scheme: dark;
+    --maxw:1100px;
+  }
+  body.light-mode {
+    --bg: #e6eef8;
+    --accent: #ff8c00;
+    --muted: #5e6884;
+    --glass: rgba(0,0,0,0.03);
+    --text-color: #0f1724;
+    --card-bg: rgba(0,0,0,0.03);
+    --border-color: rgba(0,0,0,0.05);
+    --shadow-color: rgba(2,6,23,0.15);
+    color-scheme: light;
+  }
+  body.light-mode {
+    background: linear-gradient(180deg, var(--bg) 0%, #dbe0ea 100%);
+    color: var(--text-color);
+  }
+  body.light-mode .wrap{
+    background: linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.01));
+    box-shadow: 0 10px 40px var(--shadow-color), inset 0 1px 0 rgba(0,0,0,0.02);
+  }
+  body.light-mode .lang-switch, body.light-mode .theme-switch {
+    background: var(--glass);
+    box-shadow: inset 0 1px 4px rgba(0,0,0,0.1);
+  }
+  body.light-mode .lang-toggle, body.light-mode .theme-toggle {
+    background: linear-gradient(135deg,var(--accent), #e67e00);
+  }
+  body.light-mode .card, body.light-mode .section {
+    background: var(--card-bg);
+    box-shadow: 0 12px 30px var(--shadow-color);
+  }
+  body.light-mode .card:hover, body.light-mode .item:hover {
+    box-shadow: 0 18px 40px var(--shadow-color);
+  }
+  body.light-mode .contact a{
+    color: var(--text-color);
+  }
+  body.light-mode .contact svg {
+    opacity: 1;
+  }
+  body.light-mode .bar {
+    background: rgba(0,0,0,0.04);
+  }
+  body.light-mode .pill {
+    background: rgba(0,0,0,0.03);
+    color: var(--muted);
+  }
+  body.light-mode hr {
+    background: var(--border-color);
+  }
+  body.light-mode .item {
+    background: rgba(0,0,0,0.02);
+  }
+  
+  *{box-sizing:border-box}
+
+  html, body {
+    margin:0;
+    padding:0;
+    font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    background:linear-gradient(180deg,var(--bg) 0%, #071024 100%);
+    color:var(--text-color);
+    line-height:1.45;
+  }
+  body {
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding:48px 20px;
+  }
+  .wrap{
+    width:100%;
+    max-width:var(--maxw);
+    margin:0 auto;
+    backdrop-filter: blur(6px);
+    border-radius:20px;
+    padding:28px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    box-shadow: 0 10px 40px var(--shadow-color), inset 0 1px 0 rgba(255,255,255,0.02);
+    overflow:visible;
+  }
+  header{
+    display:flex;
+    gap:20px;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:18px;
+  }
+  .header-actions {
+    display: flex;
+    gap: 12px;
+  }
+  .brand{display:flex;gap:14px;align-items:center;}
+  .avatar{width:84px;height:84px;border-radius:14px;
+    background-image:url(images/portrait.jpeg);background-repeat:no-repeat; background-size:cover;
+    display:flex;align-items:center;justify-content:center;font-weight:800;
+    font-size:28px;color:white;box-shadow:0 6px 18px rgba(255,140,0,0.18);
+    transition:transform .35s ease;}
+  .brand:hover .avatar{ transform:translateY(-6px) rotate(-3deg) }
+  .identity h1{margin:0;font-size:20px}
+  .identity p{margin:0;color:var(--muted);font-size:13px}
+
+  /* Lang toggle */
+.lang-toggle {z-index: 1;}
+  .lang-switch, .theme-switch {position:relative;width:90px;height:36px;background:var(--glass);
+    border-radius:18px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 6px;cursor:pointer;box-shadow:inset 0 1px 4px rgba(0,0,0,0.3);}
+  .lang-toggle, .theme-toggle {width:32px;height:32px;background:linear-gradient(135deg,var(--accent), #e67e00);
+    border-radius:50%;position:absolute;top:2px;left:2px;display:flex;
+    align-items:center;justify-content:center;color:white;font-size:14px;
+    transition:all 0.32s cubic-bezier(.2,.9,.2,1);}
+  .lang-switch.active .lang-toggle, .theme-switch.active .theme-toggle {left:calc(100% - 34px);transform:rotate(360deg);}
+  .lang-label {font-size:12px;color:var(--muted);z-index:1;user-select:none;}
+
+  main{display:grid;grid-template-columns:320px 1fr;gap:26px;align-items:start;}
+  .card{background:var(--card-bg);padding:18px;border-radius:14px;
+    box-shadow:0 12px 30px var(--shadow-color);}
+  .profile-info p{margin:8px 0;color:var(--muted);font-size:13px}
+  .contact a{display:flex;align-items:center;gap:8px;color:#cfe6ff;text-decoration:none;margin:6px 0;font-size:13px}
+  .contact svg{opacity:0.95}
+  .skills .skill{margin:12px 0;}
+  .skill .meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+  .bar{height:10px;background:rgba(255,255,255,0.04);border-radius:999px;overflow:hidden;margin-top:6px}
+  .bar > i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--accent), #e67e00);
+    border-radius:999px;transition:width 1s cubic-bezier(.2,.9,.2,1)}
+  .section{margin-bottom:18px;padding:18px;border-radius:12px;background:var(--card-bg);}
+  .section h2{margin:0 0 10px 0;font-size:16px;display:flex;align-items:center;gap:12px}
+  .pill{font-size:12px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);color:var(--muted)}
+  .timeline{display:flex;flex-direction:column;gap:12px}
+  .item{padding:14px;border-radius:12px;background:rgba(0,0,0,0.02);display:flex;gap:12px;align-items:flex-start}
+  .item img{border-radius:8px;flex-shrink:0}
+  .item h3{margin:0 0 6px 0;font-size:15px}
+  .item p{margin:0;color:var(--muted);font-size:13px}
+  footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+
+  @media (max-width:900px){
+    main{grid-template-columns:1fr}
+    .avatar{width:64px;height:64px;font-size:22px}
+    .item{flex-direction:column;align-items:stretch}
+    .header-actions{flex-direction: column;}
+  }
+
+  /* subtle transitions retained for hover/focus but NO scroll-hiding */
+  .item, .card, .section { transition: transform .28s ease, box-shadow .28s ease, background .3s ease; }
+  .item:hover, .card:hover { transform: translateY(-6px); box-shadow:0 18px 40px var(--shadow-color); }
+
+  /* accessibility: prefer-reduced-motion */
+  @media (prefers-reduced-motion: reduce){
+    .lang-toggle, .item, .card, .avatar { transition: none !important; transform: none !important; }
+    .bar > i { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap" id="app">
+    <header>
+      <div class="brand">
+        <div class="avatar" aria-hidden="true"></div>
+        <div class="identity">
+          <h1 id="name"></h1>
+          <p id="tagline"></p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="theme-switch" id="themeSwitch" role="button" aria-pressed="false" tabindex="0" aria-label="Basculer thème">
+          <span class="lang-label">☀️</span>
+          <span class="lang-label">🌙</span>
+          <div class="theme-toggle" aria-hidden="true"></div>
+        </div>
+        <div class="lang-switch" id="langSwitch" role="button" aria-pressed="false" tabindex="0" aria-label="Basculer langue">
+          <span class="lang-label">FR</span>
+          <span class="lang-label">EN</span>
+          <div class="lang-toggle" aria-hidden="true">🌐</div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <aside class="card" aria-label="Informations personnelles">
+        <div class="profile-info">
+          <p id="summary"></p>
+          <div class="contact">
+            <a id="mail" href="#">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 2v.01L12 13 4 6.01V6h16zM4 18V8.236l7.387 5.911a1 1 0 0 0 1.226 0L20 8.236V18H4z"/>
+              </svg>
+              <span>mail</span>
+            </a>
+            <a id="phone" href="#">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M6.62 10.79a15.91 15.91 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24 12.36 12.36 0 0 0 3.89.62 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 12.36 12.36 0 0 0 .62 3.89 1 1 0 0 1-.24 1.01l-2.26 2.26z"/>
+              </svg>
+              <span>phone</span>
+            </a>
+            <a id="linkedin" href="#" target="_blank" rel="noopener">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20.452 20.452h-3.554v-5.569c0-1.328-.027-3.039-1.852-3.039-1.853 0-2.136 1.445-2.136 2.939v5.669H9.356V9h3.414v1.561h.049c.476-.9 1.637-1.852 3.369-1.852 3.6 0 4.266 2.369 4.266 5.452v6.291zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM6.889 20.452H3.782V9h3.107v11.452z"/>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+
+        <hr style="border:none;height:1px;background:var(--border-color);margin:16px 0">
+
+        <div class="skills">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong id="skills-title"></strong>
+          </div>
+          <div id="it-skills"></div>
+
+          <hr style="border:none;height:1px;background:var(--border-color);margin:16px 0">
+
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong id="lang-title"></strong>
+          </div>
+          <div id="language-skills"></div>
+
+        </div>
+      </aside>
+
+      <section aria-label="Contenu principal">
+        <div id="about" class="section">
+          <h2><span class="pill" aria-hidden="true">About</span> <span id="about-title" style="margin-left:8px"></span></h2>
+          <p id="about-text" style="color:var(--muted)"></p>
+        </div>
+
+        <div id="experience" class="section">
+          <h2>Experience</h2>
+          <div class="timeline" id="timeline">
+          </div>
+        </div>
+
+        <div id="education" class="section">
+          <h2>Education</h2>
+          <div id="edu-list">
+          </div>
+        </div>
+
+        <div id="more" class="section">
+          <h2>Extras</h2>
+          <div id="extras" style="color:var(--muted);font-size:13px"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div id="footnote"></div>
+    </footer>
+  </div>
+
+<script>
+/* Traductions / contenu extrait des CV fournis */
+const translations = {
+  fr: {
+    name: "Lucile Raynaud",
+    tagline: "Master Alternance Marketing Digital & Innovation",
+    summary: "Diplômée en gestion et marketing, orientée client et axée sur les résultats, je cherche un nouveau poste en sales ou gestion de compte à partir de septembre 2026.",
+    skillsTitle: "Compétences IT",
+    itSkills: [
+      { name: "PowerPoint, Word, Excel", percent: 95 },
+      { name: "Canva, Notion", percent: 85 },
+      { name: "Salesforce", percent: 90 },
+      { name: "Tableau, IBM SPSS", percent: 75 },
+    ],
+    langTitle: "Langues",
+    languages: [
+      { name: "Français", level: "Native", percent: 100 },
+      { name: "Anglais", level: "Bilingue", percent: 90 },
+      { name: "Espagnol", level: "Débutante", percent: 30 }
+    ],
+    aboutTitle: "À propos",
+    aboutText: "Membre de l'équipe de débat de l'IESEG en anglais (Star Speaker). Directrice artistique au sein du bureau des arts de l'IESEG. Intérêts: musique (violoncelle, piano, production), chanteuse (Opéra, Pop), Golf (Handicap 14).",
+    experience: [
+      {
+        role:"Business Acceleration Executive, Innovation - TotalEnergies",
+        date:"Septembre 2025",
+        desc: "Coordination de 6 projets internationaux accélérés pour soutenir la transition énergétique. Développement de partenariats avec des startups et des écosystèmes (incubateurs, accélérateurs). Communication sur les initiatives et mobilisation de la communauté du programme Innovation Bootcamp.",
+        logo:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/TotalEnergies_Logo_2022.svg/1024px-TotalEnergies_Logo_2022.svg.png"
+      },
+      {
+        role:"Account Executive - Media Futures Group at WPP",
+        date:"Septembre 2024 – Août 2025",
+        desc: "Responsable de la création d'un environnement de travail productif avec Google, en alignant leur stratégie marketing avec les talents de MFG. Compréhension des ambitions, vision et budgets de Google pour concevoir des campagnes pertinentes. Faire le lien entre la stratégie locale France et EMEA.",
+        logo:"https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/WPP_logo.svg/1200px-WPP_logo.svg.png"
+      },
+      {
+        role:"Key Account Manager - Zenchef",
+        date:"Avril 2024- Août 2024",
+        desc: "Garantir une relation fluide avec un portefeuille de 30 comptes clés en Europe. Audit de 35+ restaurants nécessitant une présence numérique. Planification d'actions de montée en gamme percutantes et adaptées au budget et à la vision des restaurants.",
+        logo:"https://media.licdn.com/dms/image/C4D0BAQFkYyT6u74G6A/company-logo_200_200/0/1630656002138?e=2147483647&v=beta&t=o3c4yvT39k2e01B4B_iP-rGj30dC8X3r_sH-0P1S3fA"
+      },
+      {
+        role:"Business Developer - Staffmatch",
+        date:"Avril 2023- Juillet 2023",
+        desc: "Plus de 70 appels quotidiens - y compris des appels à froid - avec des clients du secteur de l'hôtellerie pour vendre la solution digitale Staffmatch. Analyse du marché hôtelier pour optimiser la stratégie et les opérations. Rendez-vous avec les prospects et résolution des problèmes des nouveaux clients.",
+        logo:"https://media.licdn.com/dms/image/C4D0BAQHnC4X9K-3g7w/company-logo_200_200/0/1631336049280?e=2147483647&v=beta&t=S_g7i1P6Kz1L4j3nL_K7U_nNq5-1J6Xl-u4L8-h7mF0"
+      }
+    ],
+    education:[
+      {title:"IESEG School of Management, Paris — 2021–2026", desc:"Programme Grande École - Master Alternance Marketing Digital & Innovation. Membre de l'équipe de débat et directrice artistique du bureau des arts.", logo:"https://upload.wikimedia.org/wikipedia/fr/2/26/IESEG_logo.png"},
+      {title:"Virginia Tech, Blacksburg VA, USA — Août 2023 - Décembre 2023", desc:"Semestre d'échange - Pamplin College of Business.", logo:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Virginia_Tech_Hokies_logo.svg/1200px-Virginia_Tech_Hokies_logo.svg.png"}
+    ],
+    extras: "Chef scout (10 ans), Certificat d’aptitude à l’accompagnement de groupes (12-17 ans). Hobbies: musique (guitare, piano), basket en compétition.",
+    contactLinkedIn: "LinkedIn",
+    contactEmail: "lucile.raynaud@ieseg.fr",
+    contactPhone: "+337 81 86 86 29",
+  },
+  en: {
+    name: "Lucile Raynaud",
+    tagline: "Master in Digital Marketing & Innovation — Work-Study",
+    summary: "Customer-driven and target-oriented management and marketing graduate looking for a new position in sales or account management starting in September 2026.",
+    skillsTitle: "IT Skills",
+    itSkills: [
+      { name: "PowerPoint, Word, Excel", percent: 95 },
+      { name: "Canva, Notion", percent: 85 },
+      { name: "Salesforce", percent: 90 },
+      { name: "Tableau, IBM SPSS", percent: 75 },
+    ],
+    langTitle: "Languages",
+    languages: [
+      { name: "French", level: "Native", percent: 100 },
+      { name: "English", level: "Fluent", percent: 90 },
+      { name: "Spanish", level: "Beginner", percent: 30 }
+    ],
+    aboutTitle: "About",
+    aboutText: "Member of the IESEG debating team in English (Star Speaker). Creative Director at IESEG Arts Club. Interests: music (cello, piano, production), singer (Opera, Pop), Golf (Handicap 14).",
+    experience: [
+      {
+        role:"Business Acceleration Executive, Innovation Department - TotalEnergies",
+        date:"September 2025",
+        desc: "Coordinated 6 accelerated international projects to support energy transition. Relationship building with start-ups and ecosystems. Communication on various channels about team's efforts and engagement of the Innovation Bootcamp community.",
+        logo:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/TotalEnergies_Logo_2022.svg/1024px-TotalEnergies_Logo_2022.svg.png"
+      },
+      {
+        role:"Account Executive - Media Futures Group at WPP",
+        date:"September 2024 - August 2025",
+        desc: "Responsible for creating a productive work environment with Google by aligning their marketing strategy with MFG's talents. Understanding Google's ambitions, vision and budgets to create meaningful campaigns. Connecting EMEA strategy and ways of working with France.",
+        logo:"https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/WPP_logo.svg/1200px-WPP_logo.svg.png"
+      },
+      {
+        role:"Key Account Manager - Zenchef",
+        date:"April 2024-August 2024",
+        desc: "Ensured a seamless relationship with key accounts representing a portfolio of 30 groups in Europe. Audit and comprehensive analysis of restaurants in need of digital presence. Planning impactful upselling actions depending on restaurant's budget and vision.",
+        logo:"https://media.licdn.com/dms/image/C4D0BAQFkYyT6u74G6A/company-logo_200_200/0/1630656002138?e=2147483647&v=beta&t=o3c4yvT39k2e01B4B_iP-rGj30dC8X3r_sH-0P1S3fA"
+      },
+      {
+        role:"Business Developer - Staffmatch",
+        date:"May 2023-July 2023",
+        desc: "Successfully completed over 50 daily calls with hospitality clients to promote and sell the Staffmatch digital part-time worker solution. Conducted multiple appointments with prospective clients and resolved issues encountered by new clients.",
+        logo:"https://media.licdn.com/dms/image/C4D0BAQHnC4X9K-3g7w/company-logo_200_200/0/1631336049280?e=2147483647&v=beta&t=S_g7i1P6Kz1L4j3nL_K7U_nNq5-1J6Xl-u4L8-h7mF0"
+      }
+    ],
+    education:[
+      {title:"IESEG School of Management, Paris — 2021–2026", desc:"Master in Digital Marketing & Innovation (Work-Study). Member of IESEG debating team and Creative Director at IESEG Arts Club.", logo:"https://upload.wikimedia.org/wikipedia/fr/2/26/IESEG_logo.png"},
+      {title:"Virginia Tech, Blacksburg VA, USA — Aug 2023- Dec 2023", desc:"Exchange semester - Pamplin College of Business.", logo:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Virginia_Tech_Hokies_logo.svg/1200px-Virginia_Tech_Hokies_logo.svg.png"}
+    ],
+    extras: "Chief Scout — 10 years of scouting, certified in group leadership (12–17 years). Hobbies: music (guitar, piano), competitive basketball.",
+    contactLinkedIn: "LinkedIn",
+    contactEmail: "lucile.raynaud@ieseg.fr",
+    contactPhone: "+337 81 86 86 29",
+  }
+};
+
+let state = { lang: 'fr', theme: 'dark' };
+
+function updateUI(){
+  const t = translations[state.lang];
+  // header
+  document.getElementById('name').textContent = t.name;
+  document.getElementById('tagline').textContent = t.tagline;
+  // aside
+  document.getElementById('summary').textContent = t.summary;
+  document.getElementById('skills-title').textContent = t.skillsTitle;
+  document.getElementById('it-skills').innerHTML = t.itSkills.map(skill => `
+    <div class="skill">
+      <div class="meta"><span>${skill.name}</span><span>${skill.percent}%</span></div>
+      <div class="bar"><i data-width="${skill.percent}%"></i></div>
+    </div>
+  `).join('');
+  document.getElementById('lang-title').textContent = t.langTitle;
+  document.getElementById('language-skills').innerHTML = t.languages.map(lang => `
+    <div class="skill">
+      <div class="meta"><span>${lang.name}</span><span>${lang.level}</span></div>
+      <div class="bar"><i data-width="${lang.percent}%"></i></div>
+    </div>
+  `).join('');
+
+  document.getElementById('mail').textContent = t.contactEmail;
+  document.getElementById('mail').href = 'mailto:' + t.contactEmail;
+  document.getElementById('phone').textContent = t.contactPhone;
+  document.getElementById('phone').href = 'tel:' + t.contactPhone;
+  document.getElementById('linkedin').textContent = t.contactLinkedIn;
+  document.getElementById('linkedin').href = 'https://www.linkedin.com';
+  // about
+  document.getElementById('about-title').textContent = t.aboutTitle;
+  document.getElementById('about-text').textContent = t.aboutText;
+  // timeline
+  document.getElementById('timeline').innerHTML = t.experience.map(e=>`
+    <div class="item">
+      <div>
+        <h3>${e.role}</h3>
+        <div style="color:var(--muted);font-size:12px;margin-bottom:6px">${e.date || ''}</div>
+        <p style="max-width:720px">${e.desc}</p>
+      </div>
+      <img src="${e.logo}" alt="logo" width="64" height="64" onerror="this.style.display='none'">
+    </div>
+  `).join('');
+  // education
+  document.getElementById('edu-list').innerHTML = t.education.map(ed=>`
+    <div class="item">
+      <div>
+        <h3>${ed.title}</h3>
+        <p style="color:var(--muted)">${ed.desc}</p>
+      </div>
+      <img src="${ed.logo}" alt="logo" width="64" height="64" onerror="this.style.display='none'">
+    </div>
+  `).join('');
+  // extras & footnote
+  document.getElementById('extras').textContent = t.extras || '';
+  document.getElementById('footnote').textContent = t.footnote;
+  // update toggle aria
+  const langSwitchEl = document.getElementById('langSwitch');
+  langSwitchEl.setAttribute('aria-pressed', state.lang === 'en');
+  if(state.lang === 'en') langSwitchEl.classList.add('active'); else langSwitchEl.classList.remove('active');
+  
+  // update theme toggle
+  const themeSwitchEl = document.getElementById('themeSwitch');
+  themeSwitchEl.setAttribute('aria-pressed', state.theme === 'light');
+  if (state.theme === 'light') themeSwitchEl.classList.add('active'); else themeSwitchEl.classList.remove('active');
+
+  // animate skill bars (not scroll-dependent)
+  animateSkillBars();
+}
+
+function animateSkillBars(){
+  const bars = document.querySelectorAll('.bar > i');
+  bars.forEach((b, idx) => {
+    const target = b.getAttribute('data-width') || '70%';
+    // reset then animate with small stagger
+    b.style.width = '0%';
+    setTimeout(()=> b.style.width = target, 100 + idx * 140);
+  });
+}
+
+// Toggle language (click + keyboard)
+const langSwitch = document.getElementById('langSwitch');
+langSwitch.addEventListener('click', () => {
+  state.lang = state.lang === 'fr' ? 'en' : 'fr';
+  updateUI();
+});
+langSwitch.addEventListener('keydown', (e) => {
+  if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); state.lang = state.lang === 'fr' ? 'en' : 'fr'; updateUI(); }
+});
+
+// Toggle theme (click + keyboard)
+const themeSwitch = document.getElementById('themeSwitch');
+themeSwitch.addEventListener('click', () => {
+  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  document.body.classList.toggle('light-mode', state.theme === 'light');
+  updateUI();
+});
+themeSwitch.addEventListener('keydown', (e) => {
+  if(e.key === 'Enter' || e.key === ' ') { 
+    e.preventDefault(); 
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    document.body.classList.toggle('light-mode', state.theme === 'light');
+    updateUI(); 
+  }
+});
+
+// initial render
+updateUI();
+
+// ensure bar animation also after full load
+window.addEventListener('load', () => { animateSkillBars(); });
+</script>
+</body>
+</html>
